@@ -1,0 +1,92 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url(fonts/Poppins-Bold.ttf) format(ttf);
+    font-weight: 700;
+}
+
+:root {
+    --blue: rgba(61, 90, 241, 1);
+    --light-blue: rgba(34, 209, 238, 1);
+    --light-grey: rgba(239, 239, 239, 1);
+    --grey: rgba(181, 181, 181, 1);
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.wrapper {
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    pointer-events: none;
+    position: relative;
+    /* width: 100%;
+    min-height: 100vh; вернуть потом, чтобы сделать адаптив*/
+    width: 1440px;
+    height: 740px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.buble {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.buble--1 {
+    width: 371px;
+    height: 371px;
+    top: -125px;
+    left: 1084px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    filter: blur(63px);
+}
+
+.buble--2 {
+    width: 65px;
+    height: 65px;
+    top: 208px;
+    left: 219px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+}
+
+.buble--3 {
+    width: 123px;
+    height: 123px;
+    top: 446px;
+    left: 1164px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+}
+
+.buble--4 {
+    width: 196px;
+    height: 196px;
+    bottom: -11px;
+    left: 121px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    filter: blur(29px);
+}
+
+.container {
+    max-width: 960px;
+    min-height: 500px;
+    background-color: white;
+    border-radius: 40px;
+    box-shadow: 6px, 6px, 30px, 0, rgba(0, 0, 0, 0.15);
+}
