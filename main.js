@@ -5,9 +5,18 @@ const dots = [...document.querySelectorAll('.dot')];
 const slide = document.querySelector('.slide');
 const gallery = document.querySelector('#gallery');
 const slides = [...document.querySelectorAll('.slide')];
+const threshold = 40;
 
 let currentIndex = 0;
+let isDragging = false;
+let startX = 0;
+let currentX = 0;
+
 updateSlider();
+
+// slides.forEach((img) => {
+//     img.addEventListener('dragstart', (e) => e.preventDefault());
+//   });
 
 btnPrev.addEventListener('click', goPrev);
 btnNext.addEventListener('click', goNext);
@@ -40,3 +49,36 @@ function updateDots() {
     dots.forEach((d) => d.classList.remove('active'));
     dots[currentIndex].classList.add('active');
 }
+
+slides.forEach((img) => {
+    img.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+  
+slider.addEventListener('mousedown', (event) => {
+    const activeSlide = event.target.closest('.slide.active');
+    if (!activeSlide) return;
+    isDragging = true;
+    startX = event.clientX;
+    currentX = event.clientX;
+  });
+  
+
+slider.addEventListener('mousemove', (event) => {
+    if(!isDragging) return;
+    currentX = event.clientX;
+})
+
+function stopDrag() {
+    if(!isDragging) return;
+    isDragging = false;
+
+    const delta = currentX - startX;
+
+    if(delta <= -threshold) {
+        goNext()
+    } else if (delta >= threshold) {
+        goPrev();
+    }
+}
+
+slider.addEventListener('mouseup', stopDrag);
