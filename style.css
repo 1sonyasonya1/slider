@@ -1,0 +1,230 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url(fonts/Poppins-Bold.ttf) format(ttf);
+    font-weight: 700;
+}
+
+:root {
+    --blue: rgba(61, 90, 241, 1);
+    --light-blue: rgba(34, 209, 238, 1);
+    --light-grey: rgba(239, 239, 239, 1);
+    --grey: #b5b5b5;
+    --white: white;
+    --big-slide: 192px;
+    --small-slide: 144px;
+    --gap: 32px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.wrapper {
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    position: relative;
+    width: 1440px;
+    height: 740px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.buble {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.buble--1 {
+    width: 371px;
+    height: 371px;
+    top: -125px;
+    left: 1084px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    filter: blur(63px);
+}
+
+.buble--2 {
+    width: 65px;
+    height: 65px;
+    top: 208px;
+    left: 219px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    z-index: 2;
+}
+
+.buble--3 {
+    width: 123px;
+    height: 123px;
+    top: 446px;
+    left: 1164px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    z-index: 2;
+}
+
+.buble--4 {
+    width: 196px;
+    height: 196px;
+    bottom: -11px;
+    left: 121px;
+    background: linear-gradient(to bottom, var(--light-blue), var(--blue));
+    filter: blur(29px);
+}
+
+.title {
+    color: var(--white);
+    font-size: 32px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 31px;
+    position: relative;
+    z-index: 1;
+
+}
+
+.title::before {
+    content: 'IMAGE CAROUSEL';
+    position: absolute;
+    color: var(--white);
+    font-size: 52px;
+    letter-spacing: 0.3em;
+    line-height: 100%;
+    font-weight: 700;
+    opacity: 0.08;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+.container {
+    max-width: 960px;
+    width: 100%;
+    min-height: 500px;
+    background-color: var(--white);
+    border-radius: 40px;
+    box-shadow: 6px 6px 30px 0 rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.slider {
+    width: calc(var(--small-slide) * 2 + var(--big-slide) + var(--gap)* 2);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: auto;
+    overflow: hidden;
+}
+
+.slider-imgs {
+    display: flex;
+    gap: var(--gap);
+    align-items: center;
+    transform: translateX(0);
+    transition: transform 0.4s ease;
+}
+
+.slide {
+    width: var(--small-slide);
+    height: 192px;
+    object-fit: cover;
+    flex: 0 0 auto;
+    transform: scale(1);
+    transition: transform 0.4s ease;
+}
+
+.slide.active {
+    width: var(--big-slide);
+    height: 256px;
+    transform: scale(1.1);
+}
+
+.slide-btn {
+    all: unset;
+    position: absolute;
+    width: 26px;
+    height: 49px;
+    border-radius: 28px;
+    background: var(--light-grey) url('img/pointer-grey.svg') center/26px 49px no-repeat;
+    cursor: pointer;
+}
+
+.slide-btn:hover {
+    background: var(--blue) url('img/pointer-white.svg') center/26px 49px no-repeat;
+}
+
+.prev {
+    top: 179px;
+    left: 120px;
+}
+
+.next {
+    transform: rotate(180deg);
+    top: 179px;
+    right: 120px;
+}
+
+.footer-btn {
+    all: unset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    color: var(--white);
+    max-width: 305px;
+    font-weight: 700;
+    background: linear-gradient(to left, var(--light-blue), var(--blue));
+    font-size: 20px;
+    border-radius: 49px;
+    padding: 13px 48px;
+    margin-top: auto;
+    margin-bottom: 38px;
+    cursor: pointer;
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 24px;
+
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--light-grey);
+    border-radius: 50%;
+    transform-origin: center;
+    transition: width 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active {
+    width: 24px;
+    height: 8px;
+    background-color: var(--blue);
+    border-radius: 33px;
+}
+
+.logo {
+    margin-top: 44px;
+}
