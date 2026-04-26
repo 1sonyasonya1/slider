@@ -29,8 +29,6 @@ body {
 .wrapper {
     background: linear-gradient(to bottom, var(--light-blue), var(--blue));
     position: relative;
-    /* width: 100%;
-    min-height: 100vh; вернуть потом, чтобы сделать адаптив*/
     width: 1440px;
     height: 740px;
     overflow: hidden;

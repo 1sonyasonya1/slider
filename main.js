@@ -14,10 +14,6 @@ let currentX = 0;
 
 updateSlider();
 
-// slides.forEach((img) => {
-//     img.addEventListener('dragstart', (e) => e.preventDefault());
-//   });
-
 btnPrev.addEventListener('click', goPrev);
 btnNext.addEventListener('click', goNext);
 
